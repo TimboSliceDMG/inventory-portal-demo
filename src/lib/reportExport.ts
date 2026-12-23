@@ -20,7 +20,7 @@ export function isChestModel(kit: Kit): boolean {
   return kit.kit_type.toLowerCase().includes('chest model');
 }
 
-function formatDateLabel(iso?: string | null): string {
+export function formatDateLabel(iso?: string | null): string {
   if (!iso) return '-';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
@@ -31,12 +31,38 @@ function formatDateLabel(iso?: string | null): string {
   });
 }
 
-function escapeHtml(text: string): string {
+export function escapeHtml(text: string): string {
   return String(text)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+export function buildReportMetrics(payload: InventoryReportPayload) {
+  const chestModels = payload.kits.filter(isChestModel);
+  const standardKits = payload.kits.filter((k) => !isChestModel(k));
+  const outOfStock = payload.bulkInventory.filter(
+    (b) => b.qty_available === 0 && b.reorder_level > 0
+  );
+  const lowStock = payload.bulkInventory.filter(
+    (b) => b.qty_available > 0 && b.reorder_level > 0 && b.qty_available <= b.reorder_level
+  );
+  const totalBulkUnits = payload.bulkInventory.reduce((acc, b) => acc + b.qty_available, 0);
+
+  return {
+    chestModelsTotal: chestModels.length,
+    chestModelsIn: chestModels.filter((k) => k.loan_status === 'in').length,
+    standardKitsTotal: standardKits.length,
+    standardKitsIn: standardKits.filter((k) => k.loan_status === 'in').length,
+    assetsTotal: payload.assets.length,
+    assetsIn: payload.assets.filter((a) => a.loan_status === 'in').length,
+    outOfStockCount: outOfStock.length,
+    lowStockCount: lowStock.length,
+    totalBulkUnits,
+    activeShipments: payload.shipments.filter((s) => !s.actual_return_date).length,
+    returnedShipments: payload.shipments.filter((s) => Boolean(s.actual_return_date)).length,
+  };
 }
 
 function setColumnWidths(sheet: XLSX.WorkSheet, widths: number[]) {
