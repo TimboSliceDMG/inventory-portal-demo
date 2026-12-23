@@ -1,0 +1,55 @@
+import type { ClinicalLabEvent } from '../types/inventory';
+
+export const SEED_LAB_EVENTS: ClinicalLabEvent[] = [
+  {
+    id: 'evt-midwest-heart-2026-12-17',
+    account: 'Midwest Heart Institute',
+    salesRep: 'Jordan Ellis',
+    surgeonTargets: 'Cardiothoracic Fellows (12 attendees)',
+    location: 'Simulation Center, Suite 400, Chicago IL',
+    date: '2026-12-17',
+    time: '09:00 AM - 12:30 PM',
+    status: 'completed',
+    clinicalSupport: 'NovaMed Clinical Education Team',
+    notes: 'Annual structural heart dry lab using Thoracic Simulator Case #1 and HD camera tower.',
+    equipment: [
+      { id: 'ev-mw-1', category: 'Chest Models', label: 'Thoracic Simulator Case #1 (NMD-CM-01)', qty: '1' },
+      { id: 'ev-mw-2', category: 'Imaging', label: 'HD Endoscope Camera Tower (NM-A-1001)', qty: '1' },
+      { id: 'ev-mw-3', category: 'Sutures', label: '2-0 Braided Polyester Suture (12/box)', qty: '4 boxes' },
+    ],
+  },
+  {
+    id: 'evt-pacific-surgical-2026-12-27',
+    account: 'Pacific Surgical Training Lab',
+    salesRep: 'Marcus Sterling',
+    surgeonTargets: 'Cardiac Surgery Residents (8 attendees)',
+    location: 'North Pavilion Lab B, Seattle WA',
+    date: '2026-12-27',
+    time: '08:30 AM - 01:00 PM',
+    status: 'in_preparation',
+    clinicalSupport: 'NovaMed West Region Team',
+    notes: 'Simulator case and 4K monitor currently in transit via FedEx Priority Overnight.',
+    equipment: [
+      { id: 'ev-ps-1', category: 'Chest Models', label: 'Thoracic Simulator Case #3 (NMD-CM-03)', qty: '1' },
+      { id: 'ev-ps-2', category: 'Displays', label: '27-Inch 4K Reference Monitor (NM-A-1004)', qty: '1' },
+      { id: 'ev-ps-3', category: 'Valves', label: 'NovaValve Demo Implant Samples (Sizes 23 & 25)', qty: '6' },
+    ],
+  },
+  {
+    id: 'evt-great-lakes-2026-12-28',
+    account: 'Great Lakes Medical Center',
+    salesRep: 'Claire Bennett',
+    surgeonTargets: 'Attending Surgeons & PA Team',
+    location: 'Clinical Skills Wing, Ann Arbor MI',
+    date: '2026-12-28',
+    time: '10:00 AM - 02:00 PM',
+    status: 'scheduled',
+    clinicalSupport: 'NovaMed Midwest Clinical Team',
+    notes: '4-station wet lab workshop; return pickup scheduled Dec 30.',
+    equipment: [
+      { id: 'ev-gl-1', category: 'Wet Lab Kits', label: 'NovaValve Wet Lab Kit #2 (NMD-WL-02)', qty: '1' },
+      { id: 'ev-gl-2', category: 'Supplies', label: 'Disposable Wet Lab Station Trays', qty: '4' },
+      { id: 'ev-gl-3', category: 'Safety', label: 'Nitrile Exam Gloves - Medium', qty: '2 boxes' },
+    ],
+  },
+];

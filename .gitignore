@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.netlify/
+.agents/
+.DS_Store
+*.blend1
+*.blend2
+data/*.db
+data/*.db-*
