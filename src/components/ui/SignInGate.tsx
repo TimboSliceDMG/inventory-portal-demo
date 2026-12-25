@@ -134,12 +134,16 @@ export const SignInGate: React.FC<SignInGateProps> = ({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-slate-300">
+                <label
+                  htmlFor="signin-email"
+                  className="mb-1.5 block text-xs font-semibold text-slate-300"
+                >
                   Work Email
                 </label>
                 <div className="relative">
                   <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
                   <input
+                    id="signin-email"
                     required
                     type="email"
                     autoComplete="email"
@@ -154,7 +158,12 @@ export const SignInGate: React.FC<SignInGateProps> = ({
               {mode === 'signin' && (
                 <div>
                   <div className="mb-1.5 flex items-center justify-between">
-                    <label className="text-xs font-semibold text-slate-300">Password</label>
+                    <label
+                      htmlFor="signin-password"
+                      className="text-xs font-semibold text-slate-300"
+                    >
+                      Password
+                    </label>
                     <button
                       type="button"
                       onClick={() => {
@@ -167,6 +176,7 @@ export const SignInGate: React.FC<SignInGateProps> = ({
                     </button>
                   </div>
                   <input
+                    id="signin-password"
                     required
                     type="password"
                     autoComplete="current-password"

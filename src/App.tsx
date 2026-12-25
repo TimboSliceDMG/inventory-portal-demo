@@ -30,6 +30,7 @@ import { SignInGate } from './components/ui/SignInGate';
 import { TeamAccessModal } from './components/ui/TeamAccessModal';
 import { useInventoryStore } from './hooks/useInventoryStore';
 import { isChestModel } from './lib/reportExport';
+import { useUiStore } from './stores/useUiStore';
 import type {
   Asset,
   BulkInventoryItem,
@@ -56,14 +57,12 @@ type ActiveEditModal =
 
 export const App: React.FC = () => {
   const store = useInventoryStore();
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    try {
-      return localStorage.getItem('coresync_demo_theme') === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
-  const [activeTab, setActiveTab] = useState<PortalTab>('chest_models');
+  const theme = useUiStore((s) => s.theme);
+  const activeTab = useUiStore((s) => s.activeTab);
+  const mobileNavOpen = useUiStore((s) => s.mobileNavOpen);
+  const toggleTheme = useUiStore((s) => s.toggleTheme);
+  const setActiveTab = useUiStore((s) => s.setActiveTab);
+  const setMobileNavOpen = useUiStore((s) => s.setMobileNavOpen);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -78,8 +77,6 @@ export const App: React.FC = () => {
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [checkModal, setCheckModal] = useState<ActiveCheckModal>(null);
   const [editModal, setEditModal] = useState<ActiveEditModal>(null);
   const [showReportModal, setShowReportModal] = useState(false);

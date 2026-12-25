@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Mail, MessageSquare, Save, Send, Tag, Users, X } from 'lucide-react';
 import type { ContactContext, UserProfile } from '../../types/inventory';
+import { contactPayloadSchema } from '../../lib/validation';
 
 interface ContactAdminModalProps {
   profile: UserProfile | null;
@@ -47,20 +48,27 @@ export const ContactAdminModal: React.FC<ContactAdminModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    const parsed = contactPayloadSchema.safeParse({
+      senderName,
+      senderEmail,
+      organizationName,
+      subject: subject.trim() || 'Portal Inquiry',
+      message,
+      itemRef,
+      ccEmails,
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? 'Please check the form fields.');
+      return;
+    }
+
     setSending(true);
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          senderName: senderName.trim(),
-          senderEmail: senderEmail.trim(),
-          organizationName,
-          subject: subject.trim() || 'Portal Inquiry',
-          message: message.trim(),
-          itemRef: itemRef.trim(),
-          ccEmails: ccEmails.trim(),
-        }),
+        body: JSON.stringify(parsed.data),
       });
 
       const payload = (await res.json().catch(() => null)) as {

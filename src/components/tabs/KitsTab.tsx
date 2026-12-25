@@ -210,7 +210,7 @@ export const KitsTab: React.FC<KitsTabProps> = ({
                   <button
                     type="button"
                     onClick={() => onCheckOut(kit)}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-amber-600/90 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-amber-500"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-amber-700 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-amber-600"
                   >
                     <ArrowUpRight className="h-3.5 w-3.5" />
                     Check Out
@@ -219,7 +219,7 @@ export const KitsTab: React.FC<KitsTabProps> = ({
                   <button
                     type="button"
                     onClick={() => onCheckIn(kit)}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600/90 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-600"
                   >
                     <ArrowDownLeft className="h-3.5 w-3.5" />
                     Check In
