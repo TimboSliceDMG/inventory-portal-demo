@@ -7,7 +7,8 @@ Sanitized public portfolio showcase of a full-stack B2B warehouse inventory and 
 > **Note on Data & Auth:** The production version of this application runs on Supabase Postgres (with Row-Level Security and Email/Password Auth) plus Netlify Functions for live FedEx Track API v1 OAuth2 sync and scheduled cron jobs. This public showcase uses a 100% fictional dataset (**CoreSync Logistics** + **NovaMed Devices**) stored in `localStorage` with an instant **Admin / Client Portal** role switcher in the sidebar so reviewers can test every workflow without credentials.
 
 ## Tech Stack
-- **Frontend:** React 19, TypeScript (strict), Vite 6, Tailwind CSS v4, GSAP (`useGSAP()`), Lucide Icons
+- **Frontend:** React 19, TypeScript (strict), Vite 6, Tailwind CSS v4, Zustand, Zod, GSAP (`useGSAP()`), Lucide Icons
+- **Testing & A11y:** Vitest + React Testing Library (`@testing-library/react`), Playwright + `@axe-core/playwright`
 - **Reporting & Scanning:** Lazy-loaded SheetJS (`xlsx`) for 6-tab formatted Excel workbooks, printable executive PDF reports, and lazy-loaded `html5-qrcode` barcode/QR scanning
 - **Production Backend Architecture:** Supabase Postgres (RLS + Auth) + Netlify Functions (FedEx Track API v1 OAuth2, durable CDN caching, twice-daily cron sync)
 
@@ -23,7 +24,21 @@ npm install
 npm run dev
 ```
 
-Verify TypeScript and production bundle:
+Verify TypeScript, tests, and production bundle:
 ```bash
-npx tsc --noEmit && npm run build
+npm run typecheck   # tsc --noEmit
+npm test            # Vitest unit, store, validation, and RTL component tests
+npm run build       # Typecheck + Vite production bundle
+npm run test:e2e    # Playwright smoke + axe-core accessibility scan
 ```
+
+## Measured Results (Production Build & CI Suite)
+| Metric | Value |
+| --- | --- |
+| Main JS chunk (`dist/assets/index-*.js`) | 878.09 kB raw / 239.80 kB gzip |
+| CSS bundle (`dist/assets/index-*.css`) | 48.50 kB raw / 8.34 kB gzip |
+| Lazy Excel chunk (`dist/assets/xlsx-*.js`) | 429.49 kB raw / 143.09 kB gzip |
+| Lazy QR scanner chunk (`dist/assets/esm-*.js`) | 375.74 kB raw / 110.80 kB gzip |
+| Build time (`vite build`) | 4.44s |
+| Unit & RTL tests (`vitest run`) | 16 passed (5 test files, 4.68s) |
+| E2E & A11y smoke (`playwright test`) | 2 passed (2.3s, 0 serious/critical axe violations) |
