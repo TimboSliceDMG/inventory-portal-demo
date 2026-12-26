@@ -161,7 +161,7 @@ export const KitsTab: React.FC<KitsTabProps> = ({
                   <span className="flex items-center gap-1.5 text-slate-400">
                     <MapPin className="h-3.5 w-3.5" /> Facility
                   </span>
-                  <span>{kit.storage_location || 'CoreSync Hub 60227'}</span>
+                  <span>{kit.storage_location || 'CoreSync Hub, Bay A-01'}</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-400">Condition</span>

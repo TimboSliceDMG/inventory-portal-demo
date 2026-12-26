@@ -41,7 +41,7 @@ export const ItemEditModal: React.FC<ItemEditModalProps> = ({
     target.kind === 'kit' ? target.item?.condition_status ?? 'Ready For Deployment' : 'Ready For Deployment'
   );
   const [kitLocation, setKitLocation] = useState(
-    target.kind === 'kit' ? target.item?.storage_location ?? 'CoreSync Hub 60227' : 'CoreSync Hub 60227'
+    target.kind === 'kit' ? target.item?.storage_location ?? 'CoreSync Hub, Bay A-01' : 'CoreSync Hub, Bay A-01'
   );
   const [kitTracking, setKitTracking] = useState(
     target.kind === 'kit' ? target.item?.last_tracking_number ?? '' : ''
@@ -64,7 +64,7 @@ export const ItemEditModal: React.FC<ItemEditModalProps> = ({
     target.kind === 'asset' ? String(target.item?.declared_value_usd ?? 0) : '0'
   );
   const [assetLocation, setAssetLocation] = useState(
-    target.kind === 'asset' ? target.item?.storage_location ?? 'CoreSync Hub 60227' : 'CoreSync Hub 60227'
+    target.kind === 'asset' ? target.item?.storage_location ?? 'CoreSync Hub, Bay A-01' : 'CoreSync Hub, Bay A-01'
   );
   const [assetNotes, setAssetNotes] = useState(target.kind === 'asset' ? target.item?.notes ?? '' : '');
 
@@ -82,7 +82,7 @@ export const ItemEditModal: React.FC<ItemEditModalProps> = ({
     target.kind === 'bulk' ? String(target.item?.reorder_level ?? 2) : '2'
   );
   const [bulkLoc, setBulkLoc] = useState(
-    target.kind === 'bulk' ? target.item?.storage_location ?? 'CoreSync Hub 60227' : 'CoreSync Hub 60227'
+    target.kind === 'bulk' ? target.item?.storage_location ?? 'CoreSync Hub, Bay A-01' : 'CoreSync Hub, Bay A-01'
   );
   const [bulkNotes, setBulkNotes] = useState(target.kind === 'bulk' ? target.item?.notes ?? '' : '');
 
